@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmallBiz Secure</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>SmallBiz Secure Dashboard</h1>
+            <nav>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#logs">Logs</a></li>
+                    <li><a href="#training">Training</a></li>
+                    <li><a href="#alerts">Alerts</a></li>
+                    <li><a href="#settings">Settings</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main>
+            <section id="overview">
+                <h2>System Overview</h2>
+                <div class="cards">
+                    <div class="card">
+                        <h3>Phishing Detection</h3>
+                        <p>Check recent emails for phishing attempts.</p>
+                        <a href="{{ url_for('check_emails') }}" class="btn">Check Emails</a>
+                    </div>
+                    <div class="card">
+                        <h3>Firewall Status</h3>
+                        <p>Current Status: <strong>Active</strong></p>
+                    </div>
+                    <div class="card">
+                        <h3>Software Updates</h3>
+                        <p>Next scheduled update: <strong>August 10, 2024</strong></p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="logs">
+                <h2>Logs</h2>
+                <table>
+                    <tr>
+                        <th>Timestamp</th>
+                        <th>Sender</th>
+                        <th>Subject</th>
+                        <th>Phishing</th>
+                    </tr>
+                    {% for log in logs %}
+                    <tr>
+                        <td>{{ log.timestamp }}</td>
+                        <td>{{ log.sender }}</td>
+                        <td>{{ log.subject }}</td>
+                        <td>{{ 'Yes' if log.phishing else 'No' }}</td>
+                    </tr>
+                    {% endfor %}
+                </table>
+            </section>
+
+            <section id="training">
+                <h2>Training Modules</h2>
+                <p>Coming soon! Learn about basic cybersecurity practices.</p>
+            </section>
+
+            <section id="alerts">
+                <h2>Alerts</h2>
+                <p>No active alerts.</p>
+            </section>
+
+            <section id="settings">
+                <h2>Settings</h2>
+                <p>Configure your security settings and preferences.</p>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2024 SmallBiz Secure. All rights reserved.</p>
+        </footer>
+    </div>
+</body>
+</html>
